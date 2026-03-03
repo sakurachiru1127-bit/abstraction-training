@@ -1,0 +1,379 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #0f172a;
+  color: #e5e7eb;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(90deg, #111827, #1f2937);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.app-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.app-status {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.app-main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+}
+
+.intro-card {
+  background: radial-gradient(circle at top left, #1f2937, #020617);
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.intro-card h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.intro-card p {
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+  color: #d1d5db;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease,
+    background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #022c22;
+  box-shadow: 0 12px 24px rgba(22, 163, 74, 0.4);
+  width: 100%;
+}
+
+.primary-btn:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.5);
+}
+
+.primary-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.secondary-btn:active {
+  transform: translateY(1px);
+}
+
+.session-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.info-item {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.info-label {
+  display: block;
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin-bottom: 0.25rem;
+}
+
+.info-value {
+  font-size: 0.9rem;
+}
+
+.exercise-area {
+  margin-top: 1.5rem;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.2);
+  color: #bfdbfe;
+  font-size: 0.75rem;
+}
+
+.exercise-content h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.exercise-prompt {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.hint-box {
+  font-size: 0.8rem;
+  background: rgba(30, 64, 175, 0.2);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #bfdbfe;
+  margin-bottom: 0.75rem;
+}
+
+.answer-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-bottom: 0.25rem;
+}
+
+.answer-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(75, 85, 99, 0.8);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f9fafb;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+}
+
+.exercise-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.exercise-actions .secondary-btn {
+  flex: 0 0 auto;
+}
+
+.exercise-actions .primary-btn {
+  flex: 1;
+}
+
+.feedback-panel {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(55, 65, 81, 0.9);
+}
+
+.feedback-panel h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.feedback-panel p {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  line-height: 1.6;
+}
+
+.model-answer-block {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.model-answer-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-bottom: 0.25rem;
+}
+
+.session-summary {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.session-summary h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.session-summary p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.summary-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: #d1d5db;
+}
+
+.summary-list li {
+  margin-bottom: 0.25rem;
+}
+
+.history-section,
+.reminder-section {
+  margin-top: 1.5rem;
+}
+
+.history-section h3,
+.reminder-section h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.history-empty {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.history-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.history-item {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.history-item-date {
+  color: #e5e7eb;
+}
+
+.history-item-detail {
+  color: #9ca3af;
+}
+
+.reminder-section p {
+  font-size: 0.85rem;
+  color: #d1d5db;
+}
+
+.reminder-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.reminder-controls label {
+  font-size: 0.85rem;
+}
+
+.reminder-controls input[type="time"] {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 999px;
+  border: 1px solid rgba(75, 85, 99, 0.8);
+  color: #e5e7eb;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.reminder-status {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 0.35rem;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1rem 0.5rem 1.5rem;
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (min-width: 640px) {
+  .app-header {
+    padding-inline: 1.5rem;
+  }
+
+  .app-main {
+    padding-inline: 1.5rem;
+  }
+
+  .primary-btn {
+    width: auto;
+  }
+}
+

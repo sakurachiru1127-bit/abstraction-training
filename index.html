@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>具体化・抽象化トレーニング</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-title">具体化・抽象化トレーニング</div>
+    <div class="app-status">
+      <span id="level-label">Lv.1</span>
+      <span id="streak-label">連続 0 日</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="intro-card">
+      <h2>1日5分で思考トレーニング</h2>
+      <p>
+        抽象的なワードから、<strong>具体的な行動</strong>に落とし込む練習と、<strong>具体的な事例から本質を抜き出す</strong>練習ができます。
+      </p>
+      <button id="start-session-btn" class="primary-btn">
+        今日のトレーニングを始める
+      </button>
+    </section>
+
+    <section class="session-info">
+      <div class="info-item">
+        <span class="info-label">今日の目安</span>
+        <span class="info-value">約 5 分 / 3 問</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">モード</span>
+        <span class="info-value">抽象→具体・具体→抽象</span>
+      </div>
+    </section>
+
+    <section id="exercise-area" class="exercise-area hidden">
+      <div class="exercise-header">
+        <span id="exercise-type-label" class="badge"></span>
+        <span id="exercise-progress-label"></span>
+      </div>
+
+      <div class="exercise-content">
+        <h3 id="exercise-title"></h3>
+        <p id="exercise-prompt" class="exercise-prompt"></p>
+
+        <div id="hint-box" class="hint-box"></div>
+
+        <label for="answer-input" class="answer-label">あなたの回答</label>
+        <textarea
+          id="answer-input"
+          class="answer-input"
+          rows="5"
+          placeholder="ここに考えを書いてください。"
+        ></textarea>
+
+        <div class="exercise-actions">
+          <button id="show-feedback-btn" class="secondary-btn">
+            フィードバックを見る
+          </button>
+          <button id="next-exercise-btn" class="primary-btn" disabled>
+            次の問題へ
+          </button>
+        </div>
+      </div>
+
+      <div id="feedback-panel" class="feedback-panel hidden">
+        <h4>フィードバック</h4>
+        <p id="feedback-text"></p>
+
+        <div id="model-answer-block" class="model-answer-block">
+          <div class="model-answer-label">一つの模範例</div>
+          <p id="model-answer-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="session-summary" class="session-summary hidden">
+      <h3>今日のトレーニング結果</h3>
+      <p id="summary-text"></p>
+      <ul class="summary-list" id="summary-list"></ul>
+      <button id="finish-session-btn" class="primary-btn">
+        完了してホームに戻る
+      </button>
+    </section>
+
+    <section class="history-section">
+      <h3>これまでの記録</h3>
+      <p id="history-empty" class="history-empty">
+        まだトレーニング記録がありません。
+      </p>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+
+    <section class="reminder-section">
+      <h3>毎日のリマインド</h3>
+      <p>
+        アプリを開いている間に、設定した時間になると画面上でお知らせします。<br />
+        （ブラウザを閉じている間は通知されません）
+      </p>
+      <div class="reminder-controls">
+        <label for="reminder-time">リマインド時刻</label>
+        <input id="reminder-time" type="time" />
+        <button id="save-reminder-btn" class="secondary-btn">
+          設定を保存
+        </button>
+      </div>
+      <p id="reminder-status" class="reminder-status"></p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>ローカルのみで動作します（サーバー送信なし）</small>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
